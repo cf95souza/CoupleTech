@@ -36,10 +36,10 @@ const Navbar = () => {
           className="flex items-center gap-3 group cursor-default"
         >
           <div className="w-9 h-9 bg-primary/20 border border-primary/40 rounded flex items-center justify-center font-mono font-bold text-primary shadow-[0_0_15px_rgba(0,217,255,0.2)] group-hover:shadow-[0_0_20px_rgba(0,217,255,0.4)] transition-all">
-            M
+            3
           </div>
-          <span className="text-xl font-display font-bold tracking-tighter text-white">
-            MeuSite<span className="text-primary hover-glitch inline-block">Dev</span>
+          <span className="text-xl font-display font-bold tracking-tighter text-white neon-text">
+            307<span className="text-primary hover-glitch inline-block">tech</span>
           </span>
         </motion.div>
 
@@ -62,7 +62,7 @@ const Navbar = () => {
           <motion.a
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            href="https://wa.me/5511949156525"
+            href="https://wa.me/5511922928343"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-premium py-2 px-6 text-[10px] font-mono uppercase tracking-[0.2em] flex items-center gap-2 group cyber-border"
@@ -102,7 +102,7 @@ const Navbar = () => {
                 </a>
               ))}
               <a 
-                href="https://wa.me/5511949156525"
+                href="https://wa.me/5511922928343"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-premium mt-4 w-full py-4 text-xs font-mono uppercase tracking-widest cyber-border text-center"

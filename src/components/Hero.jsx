@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Code2, Rocket, Shield } from 'lucide-react';
+import Magnetic from './Magnetic';
+import RevealText from './RevealText';
 
 const Hero = () => {
   return (
@@ -25,14 +27,12 @@ const Hero = () => {
             System Status: Online // Design & Tecnologia
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-5xl md:text-8xl font-display font-bold text-white mb-8 leading-[1.1] tracking-tighter hover-glitch cursor-default"
-          >
-            Sua presença digital no <span className="text-gradient">próximo nível.</span>
-          </motion.h1>
+          <RevealText 
+            text="Sua presença digital no próximo nível."
+            data-text="Sua presença digital no próximo nível."
+            className="text-5xl md:text-8xl font-display font-bold text-white mb-8 leading-[1.1] tracking-tighter cursor-default glitch-text relative"
+            delay={0.2}
+          />
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -50,13 +50,17 @@ const Hero = () => {
             transition={{ duration: 0.7, delay: 0.4 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-6"
           >
-            <a href="#contato" className="btn-premium group flex items-center gap-2 text-sm uppercase tracking-widest px-10 py-4 cyber-border">
-              Iniciar Projeto
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-            <a href="#portfolio" className="btn-outline text-sm uppercase tracking-widest px-10 py-4">
-              Explorar Portfólio
-            </a>
+            <Magnetic>
+              <a href="#contato" className="btn-premium group flex items-center gap-2 text-sm uppercase tracking-widest px-10 py-4 cyber-border">
+                Iniciar Projeto
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a href="#portfolio" className="btn-outline text-sm uppercase tracking-widest px-10 py-4">
+                Explorar Portfólio
+              </a>
+            </Magnetic>
           </motion.div>
         </div>
 

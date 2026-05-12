@@ -40,14 +40,33 @@
     @apply border-primary/50 relative overflow-hidden;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
   }
+
+  .neon-text {
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5), 0 0 20px rgba(0, 217, 255, 0.2);
+  }
+
+  .neon-box {
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.1), inset 0 0 10px rgba(0, 217, 255, 0.05);
+  }
 }
 
 .bg-cyber-grid {
-  background-size: 50px 50px;
+  background-size: 60px 60px;
   background-image: 
-    linear-gradient(to right, rgba(0, 217, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
-  mask-image: radial-gradient(circle at center, black, transparent 80%);
+    linear-gradient(to right, rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at center, black, transparent 90%);
+}
+
+.data-stream {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, transparent 50%, rgba(0, 217, 255, 0.05) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
 }
 
 .scanning-line {
@@ -55,46 +74,63 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
-  background: linear-gradient(to right, transparent, rgba(0, 217, 255, 0.5), transparent);
-  animation: scanning 4s linear infinite;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.8), transparent);
+  box-shadow: 0 0 10px rgba(0, 217, 255, 1);
+  animation: scanning 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
+  z-index: 50;
 }
 
 @keyframes scanning {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
+  0% { top: 0; opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
 }
 
-@keyframes glitch {
-  0% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(-2px, -2px); }
-  60% { transform: translate(2px, 2px); }
-  80% { transform: translate(2px, -2px); }
-  100% { transform: translate(0); }
+@keyframes glitch-anim {
+  0% { clip: rect(44px, 450px, 56px, 0); }
+  20% { clip: rect(12px, 450px, 34px, 0); }
+  40% { clip: rect(67px, 450px, 89px, 0); }
+  60% { clip: rect(23px, 450px, 45px, 0); }
+  80% { clip: rect(88px, 450px, 12px, 0); }
+  100% { clip: rect(5px, 450px, 78px, 0); }
 }
 
-.hover-glitch:hover {
-  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+.glitch-text:hover::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 2px;
+  text-shadow: -1px 0 #8B5CF6;
+  background: #020408;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch-anim 2s infinite linear alternate-reverse;
 }
 
-/* Scrollbar Customization */
+.glitch-text:hover::before {
+  content: attr(data-text);
+  position: absolute;
+  left: -2px;
+  text-shadow: 1px 0 #00D9FF;
+  background: #020408;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  @apply bg-secondary;
+  background: #020408;
 }
-
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+  background: #00D9FF33;
+  border-radius: 10px;
 }
-
-.bg-grid-white {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+::-webkit-scrollbar-thumb:hover {
+  background: #00D9FF66;
 }

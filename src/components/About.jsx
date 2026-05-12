@@ -73,8 +73,9 @@ const About = () => {
               viewport={{ once: true }}
               className="text-slate-500 text-sm mb-10 leading-relaxed font-sans max-w-xl"
             >
-              A MeuSiteDev opera na convergência entre design vanguardista e engenharia de software robusta. 
-              Nossa missão é construir ecossistemas digitais que não apenas existem, mas dominam seus nichos de mercado.
+              A 307tech opera na convergência entre design vanguardista e engenharia de software robusta. 
+              Nossa missão é codificar a visão de nossos clientes em arquiteturas digitais escaláveis, 
+              utilizando as tecnologias mais disruptivas do mercado.
             </motion.p>
 
             <div className="space-y-5 mb-14">

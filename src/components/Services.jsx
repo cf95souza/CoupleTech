@@ -5,39 +5,39 @@ import { Layout, Database, Smartphone, Globe, BarChart3, Cloud, ArrowRight } fro
 const services = [
   {
     icon: Globe,
-    title: 'Desenvolvimento Web',
-    desc: 'Sites institucionais e Landing Pages de alta conversão com foco em design premium.',
-    color: 'bg-blue-500/20 text-blue-400'
+    title: 'Interfaces High-End',
+    desc: 'Desenvolvimento de ecossistemas web com foco em performance extrema e design de vanguarda.',
+    color: 'bg-primary/20 text-primary'
   },
   {
     icon: Layout,
-    title: 'Sistemas Customizados',
-    desc: 'Dashboards administrativos e ERPs sob medida para automatizar seu negócio.',
-    color: 'bg-indigo-500/20 text-indigo-400'
+    title: 'Arquiteturas Escaláveis',
+    desc: 'Engenharia de sistemas robustos e dashboards inteligentes para automação de fluxos críticos.',
+    color: 'bg-accent/20 text-accent'
   },
   {
     icon: Smartphone,
-    title: 'Aplicativos Mobile',
-    desc: 'Apps nativos e PWA para levar sua marca direto para o bolso do seu cliente.',
-    color: 'bg-cyan-500/20 text-cyan-400'
+    title: 'Mobile Experience',
+    desc: 'Desenvolvimento de aplicações nativas e PWA que expandem os limites da interação mobile.',
+    color: 'bg-primary/20 text-primary'
   },
   {
     icon: Database,
-    title: 'Integrações de Dados',
-    desc: 'Conexão entre APIs e bancos de dados robustos para garantir fluxo de informação.',
-    color: 'bg-emerald-500/20 text-emerald-400'
+    title: 'Integração de Dados',
+    desc: 'Conexão de infraestruturas complexas e APIs com segurança de dados de última geração.',
+    color: 'bg-accent/20 text-accent'
   },
   {
     icon: Cloud,
     title: 'Infraestrutura Cloud',
-    desc: 'Hospedagem segura e escalável para que seu site nunca pare de crescer.',
-    color: 'bg-purple-500/20 text-purple-400'
+    desc: 'Sistemas distribuídos em nuvem com alta disponibilidade e protocolos de redundância.',
+    color: 'bg-primary/20 text-primary'
   },
   {
     icon: BarChart3,
-    title: 'SEO & Performance',
-    desc: 'Otimização técnica para você aparecer no topo do Google com carregamento ultra-rápido.',
-    color: 'bg-orange-500/20 text-orange-400'
+    title: 'Neural SEO',
+    desc: 'Otimização de algoritmos para dominância de mercado e visibilidade orgânica absoluta.',
+    color: 'bg-accent/20 text-accent'
   }
 ];
 
@@ -65,8 +65,8 @@ const Services = () => {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-display font-bold text-white mb-6 tracking-tighter"
           >
-            Arquitetura Digital <br />
-            <span className="text-gradient">Alta Performance.</span>
+            Soluções Tecnológicas <br />
+            <span className="text-gradient">Engineered by 307tech.</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -92,12 +92,15 @@ const Services = () => {
                 ID: 00{i + 1} // SIS_SERVICO
               </div>
               
-              <div className={`w-14 h-14 rounded flex items-center justify-center mb-10 relative group-hover:scale-110 transition-transform duration-500 ${service.color.replace('500', 'primary').replace('400', 'white')}`}>
+              <div className={`w-14 h-14 rounded flex items-center justify-center mb-10 relative group-hover:scale-110 transition-transform duration-500 neon-box ${service.color.replace('500', 'primary').replace('400', 'white')}`}>
                 <div className="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
                 <service.icon className="w-8 h-8 text-primary group-hover:text-white transition-colors relative z-10" />
               </div>
               
-              <h3 className="text-lg font-display font-bold text-white mb-4 tracking-tight group-hover:text-primary transition-colors">
+              <h3 
+                className="text-lg font-display font-bold text-white mb-4 tracking-tight group-hover:text-primary transition-colors glitch-text relative"
+                data-text={service.title.toUpperCase()}
+              >
                 {service.title.toUpperCase()}
               </h3>
               

@@ -17,10 +17,10 @@ const Footer = () => {
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-8 group cursor-default">
               <div className="w-10 h-10 bg-primary/20 border border-primary/40 rounded flex items-center justify-center font-mono font-bold text-primary shadow-[0_0_15px_rgba(0,217,255,0.2)]">
-                M
+                3
               </div>
               <span className="text-2xl font-display font-bold tracking-tighter text-white">
-                MeuSite<span className="text-primary hover-glitch inline-block">Dev</span>
+                307<span className="text-primary hover-glitch inline-block">tech</span>
               </span>
             </div>
             <p className="text-slate-500 max-w-sm mb-10 leading-relaxed text-sm font-sans">
@@ -68,7 +68,7 @@ const Footer = () => {
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-col gap-2">
             <p className="text-slate-600 text-[10px] font-mono tracking-widest">
-              &copy; {new Date().getFullYear()} MEUSITEDEV_SISTEMA_v2.0 // TODOS_DIREITOS_RESERVADOS
+              &copy; {new Date().getFullYear()} 307TECH_SYSTEM_v3.0 // TODOS_DIREITOS_RESERVADOS
             </p>
             <div className="flex items-center gap-3 text-[8px] font-mono text-primary/40">
               <span className="flex h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>

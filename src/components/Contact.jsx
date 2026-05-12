@@ -1,32 +1,66 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    whatsapp: '',
     projectType: 'Site Institucional',
     message: ''
   });
+  const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     
-    // WhatsApp number provided by user
-    const phoneNumber = '5511949156525';
-    
-    // Formatting message for WhatsApp
-    const text = `*Nova Transmissão de Contato - MeuSiteDev*%0A%0A` +
-                 `*Nome:* ${formData.name}%0A` +
-                 `*Email:* ${formData.email}%0A` +
-                 `*Tipo de Projeto:* ${formData.projectType}%0A%0A` +
-                 `*Mensagem:*%0A${formData.message}`;
-    
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
-    
-    // Open in new tab
-    window.open(whatsappUrl, '_blank');
+    try {
+      // 1. Salvar no Supabase (Leads)
+      const { error: supabaseError } = await supabase
+        .from('leads')
+        .insert([
+          { 
+            nome: formData.name, 
+            email: formData.email, 
+            whatsapp: formData.whatsapp,
+            servico_interesse: formData.projectType, 
+            mensagem: formData.message 
+          }
+        ]);
+
+      if (supabaseError) throw supabaseError;
+
+      // 2. Preparar WhatsApp
+      const phoneNumber = '5511922928343';
+      const text = `*Nova Transmissão de Contato - 307tech*%0A%0A` +
+                   `*Nome:* ${formData.name}%0A` +
+                   `*Email:* ${formData.email}%0A` +
+                   `*WhatsApp:* ${formData.whatsapp}%0A` +
+                   `*Tipo de Projeto:* ${formData.projectType}%0A%0A` +
+                   `*Mensagem:*%0A${formData.message}`;
+      
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
+      
+      setSent(true);
+      window.open(whatsappUrl, '_blank');
+      
+      setFormData({
+        name: '',
+        email: '',
+        whatsapp: '',
+        projectType: 'Site Institucional',
+        message: ''
+      });
+    } catch (error) {
+      console.error('Erro ao enviar dados:', error);
+      alert('Houve um erro ao processar sua solicitação. Por favor, tente novamente.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -65,8 +99,8 @@ const Contact = () => {
 
             <div className="space-y-4">
               {[
-                { icon: Mail, label: 'FLUXO_DADOS', value: 'contato@meusite.dev' },
-                { icon: Phone, label: 'LINK_VOZ', value: '+55 (11) 94915-6525' },
+                { icon: Mail, label: 'FLUXO_DADOS', value: 'contato@307tech.com' },
+                { icon: Phone, label: 'LINK_VOZ', value: '+55 (11) 92292-8343' },
                 { icon: MapPin, label: 'GEO_LOCALIZACAO', value: 'São Paulo, Brasil' },
               ].map((item, i) => (
                 <motion.div
@@ -122,6 +156,18 @@ const Contact = () => {
                     placeholder="EMAIL@PROTOCOLO.IO"
                   />
                 </div>
+                <div>
+                  <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-3">WhatsApp_Link</label>
+                  <input 
+                    type="text" 
+                    name="whatsapp"
+                    required
+                    value={formData.whatsapp}
+                    onChange={handleChange}
+                    className="w-full bg-secondary/50 border border-white/10 rounded px-5 py-4 text-sm text-white focus:outline-none focus:border-primary focus:shadow-[0_0_15px_rgba(0,217,255,0.1)] transition-all font-sans"
+                    placeholder="+55 (00) 00000-0000"
+                  />
+                </div>
               </div>
 
               <div>
@@ -152,10 +198,31 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              <button type="submit" className="btn-premium w-full flex items-center justify-center gap-3 text-xs font-mono font-bold uppercase tracking-[0.3em] py-5 cyber-border">
-                Transmitir_Dados
-                <Send className="w-4 h-4" />
-              </button>
+              {sent ? (
+                <div className="flex flex-col items-center justify-center p-6 bg-primary/10 border border-primary/30 rounded-lg text-primary animate-in fade-in zoom-in duration-500">
+                  <CheckCircle2 className="w-10 h-10 mb-4" />
+                  <p className="text-xs font-mono font-bold uppercase tracking-[0.2em]">Sincronização_Concluída</p>
+                  <p className="text-[10px] mt-2 opacity-70">Redirecionando para canal seguro...</p>
+                </div>
+              ) : (
+                <button 
+                  type="submit" 
+                  disabled={loading}
+                  className="btn-premium w-full flex items-center justify-center gap-3 text-xs font-mono font-bold uppercase tracking-[0.3em] py-5 cyber-border disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {loading ? (
+                    <>
+                      Processando_Dados...
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    </>
+                  ) : (
+                    <>
+                      Transmitir_Dados
+                      <Send className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              )}
             </form>
           </motion.div>
         </div>

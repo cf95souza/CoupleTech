@@ -1,0 +1,6 @@
+- [x] Correção e validação das micro-animações (Text Reveal)
+- [x] Auditoria de segurança (Rule 9)
+- [x] Avaliação de maturidade (code-maturity-assessor)
+- [/] Testes de responsividade final
+- [ ] Homologação final com o usuário
+- [ ] Deploy para produção
