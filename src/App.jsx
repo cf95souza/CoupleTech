@@ -6,14 +6,14 @@ import Portfolio from './components/Portfolio';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
+import SmoothScroll from './components/SmoothScroll';
+import SectionTransition from './components/SectionTransition';
 
 function App() {
   return (
-    <div className="min-h-screen relative bg-secondary selection:bg-primary/30 selection:text-white cursor-none">
-      <CustomCursor />
-      {/* Background Layer */}
-      <div className="fixed inset-0 bg-grid-white pointer-events-none opacity-40 -z-10" />
-      <div className="fixed inset-0 bg-gradient-to-tr from-secondary via-secondary to-primary/5 pointer-events-none -z-20" />
+    <SmoothScroll>
+      <div className="min-h-screen relative bg-secondary selection:bg-primary/30 selection:text-white cursor-none">
+        <CustomCursor />
       
       {/* Navbar */}
       <Navbar />
@@ -21,15 +21,20 @@ function App() {
       {/* Main Content */}
       <main>
         <Hero />
+        <SectionTransition />
         <Services />
+        <SectionTransition />
         <About />
+        <SectionTransition />
         <Portfolio />
+        <SectionTransition />
         <Contact />
       </main>
 
       {/* Footer */}
       <Footer />
     </div>
+    </SmoothScroll>
   );
 }
 

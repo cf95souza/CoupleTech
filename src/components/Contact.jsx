@@ -1,7 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2, Terminal } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { usePerformance } from '../hooks/usePerformance';
+
+const MiniParticles = React.lazy(() => import('./MiniParticles'));
+
+const TypewriterText = ({ text, delay = 0 }) => {
+  return (
+    <span className="inline-block">
+      {text.split('').map((char, index) => (
+        <motion.span
+          key={index}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: 0.1,
+            delay: delay + index * 0.03,
+            ease: "linear"
+          }}
+        >
+          {char}
+        </motion.span>
+      ))}
+    </span>
+  );
+};
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -13,13 +37,15 @@ const Contact = () => {
   });
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [focusedField, setFocusedField] = useState(null);
+  const { isLowEnd } = usePerformance();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     
     try {
-      // 1. Salvar no Supabase (Leads)
+      // Salvar no Supabase (Leads)
       const { error: supabaseError } = await supabase
         .from('leads')
         .insert([
@@ -34,7 +60,7 @@ const Contact = () => {
 
       if (supabaseError) throw supabaseError;
 
-      // 2. Preparar WhatsApp
+      // Preparar WhatsApp
       const phoneNumber = '5511922928343';
       const text = `*Nova Transmissão de Contato - 307tech*%0A%0A` +
                    `*Nome:* ${formData.name}%0A` +
@@ -57,7 +83,7 @@ const Contact = () => {
       });
     } catch (error) {
       console.error('Erro ao enviar dados:', error);
-      alert('Houve um erro ao processar sua solicitação. Por favor, tente novamente.');
+      alert('ERRO DE SISTEMA: Falha na transmissão.');
     } finally {
       setLoading(false);
     }
@@ -69,32 +95,37 @@ const Contact = () => {
   };
 
   return (
-    <section id="contato" className="py-24 relative overflow-hidden bg-secondary">
-      <div className="absolute inset-0 bg-cyber-grid opacity-10 pointer-events-none" />
+    <section id="contato" className="py-32 relative overflow-hidden bg-secondary border-t border-white/5">
+      <div className="absolute inset-0 bg-cyber-grid opacity-20 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-secondary pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          {/* Info Side */}
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-20 items-center">
+          
+          {/* Lado da Informação */}
           <div>
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              className="flex items-center gap-2 mb-4"
+              viewport={{ once: true }}
+              className="flex items-center gap-3 mb-6"
             >
-              <span className="w-8 h-[1px] bg-primary/40"></span>
-              <span className="text-primary font-mono text-[10px] uppercase tracking-[0.3em]">Link_Comunicacao</span>
+              <Terminal className="w-5 h-5 text-primary" />
+              <span className="text-primary font-mono text-xs uppercase tracking-[0.3em]">Link_Comunicacao</span>
             </motion.div>
+            
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl font-display font-bold text-white mb-8 tracking-tighter"
+              viewport={{ once: true }}
+              className="text-5xl md:text-6xl font-display font-bold text-white mb-6 tracking-tighter"
             >
               Inicie a sua <br />
               <span className="text-gradient">transmissão.</span>
             </motion.h2>
             
-            <p className="text-slate-500 text-sm mb-12 font-sans leading-relaxed max-w-md">
-              Pronto para elevar o seu ecossistema digital? Nossa equipe de engenheiros e designers está em standby para processar o seu próximo grande projeto.
+            <p className="text-slate-400 text-sm mb-12 font-sans leading-relaxed max-w-md border-l-2 border-primary/30 pl-4 py-1">
+              <TypewriterText text="Pronto para elevar o seu ecossistema digital? Nossa equipe está em standby para processar o seu próximo projeto." delay={0.5} />
             </p>
 
             <div className="space-y-4">
@@ -107,129 +138,188 @@ const Contact = () => {
                   key={i}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex items-center gap-5 p-5 rounded border border-white/5 bg-white/[0.02] hover:border-primary/30 transition-all group"
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.1 }}
+                  className="flex items-center gap-5 p-5 rounded bg-white/[0.01] border border-white/5 hover:bg-primary/[0.05] hover:border-primary/30 transition-all group"
                 >
-                  <div className="w-12 h-12 rounded border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-secondary group-hover:shadow-[0_0_20px_rgba(0,217,255,0.3)] transition-all">
+                  <div className="w-12 h-12 rounded border border-white/10 flex items-center justify-center text-slate-500 group-hover:text-primary group-hover:border-primary/50 group-hover:shadow-[0_0_15px_rgba(0,217,255,0.2)] transition-all bg-secondary">
                     <item.icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-[9px] font-mono text-slate-600 uppercase tracking-widest mb-1">{item.label}</p>
-                    <p className="text-white font-display font-medium text-sm tracking-wide">{item.value}</p>
+                    <p className="text-[10px] font-mono text-primary/60 uppercase tracking-widest mb-1">{item.label}</p>
+                    <p className="text-white font-mono text-sm tracking-wide group-hover:text-primary-light transition-colors">{item.value}</p>
                   </div>
                 </motion.div>
               ))}
             </div>
           </div>
 
-          {/* Form Side */}
+          {/* Lado do Formulário - Terminal Futurista */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="glass-card p-10 relative overflow-hidden"
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="relative bg-secondary/80 backdrop-blur-2xl border border-white/10 p-1 rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.5)] group"
           >
-            <div className="absolute top-4 right-4 font-mono text-[8px] text-slate-700">BUFFER_ENTRADA_v2.0</div>
+            {/* Edge Glow */}
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-violet/20 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 rounded-xl" />
             
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                  <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-3">Nome_Usuario</label>
-                  <input 
-                    type="text" 
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full bg-secondary/50 border border-white/10 rounded px-5 py-4 text-sm text-white focus:outline-none focus:border-primary focus:shadow-[0_0_15px_rgba(0,217,255,0.1)] transition-all font-sans"
-                    placeholder="IDENTIFIQUE-SE"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-3">Email_Usuario</label>
-                  <input 
-                    type="email" 
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full bg-secondary/50 border border-white/10 rounded px-5 py-4 text-sm text-white focus:outline-none focus:border-primary focus:shadow-[0_0_15px_rgba(0,217,255,0.1)] transition-all font-sans"
-                    placeholder="EMAIL@PROTOCOLO.IO"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-3">WhatsApp_Link</label>
-                  <input 
-                    type="text" 
-                    name="whatsapp"
-                    required
-                    value={formData.whatsapp}
-                    onChange={handleChange}
-                    className="w-full bg-secondary/50 border border-white/10 rounded px-5 py-4 text-sm text-white focus:outline-none focus:border-primary focus:shadow-[0_0_15px_rgba(0,217,255,0.1)] transition-all font-sans"
-                    placeholder="+55 (00) 00000-0000"
-                  />
-                </div>
+            <div className="relative bg-black/40 rounded-lg p-8 overflow-hidden h-full">
+              {/* Background Partículas do Form */}
+              <div className="absolute inset-0 z-0">
+                {!isLowEnd && (
+                  <Suspense fallback={null}>
+                    <MiniParticles color="#00D9FF" count={sent ? 80 : 20} />
+                  </Suspense>
+                )}
               </div>
 
-              <div>
-                <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-3">Tipo_Projeto</label>
-                <select 
-                  name="projectType"
-                  value={formData.projectType}
-                  onChange={handleChange}
-                  className="w-full bg-secondary/50 border border-white/10 rounded px-5 py-4 text-sm text-white focus:outline-none focus:border-primary transition-all appearance-none cursor-pointer"
-                >
-                  <option value="Site Institucional">Site Institucional</option>
-                  <option value="Aplicativo Mobile">Aplicativo Mobile</option>
-                  <option value="Sistemas de Gestão">Sistemas de Gestão</option>
-                  <option value="Dashboard de Negócios">Dashboard de Negócios</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-3">Carga_Mensagem</label>
-                <textarea 
-                  name="message"
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows="4"
-                  className="w-full bg-secondary/50 border border-white/10 rounded px-5 py-4 text-sm text-white focus:outline-none focus:border-primary focus:shadow-[0_0_15px_rgba(0,217,255,0.1)] transition-all resize-none font-sans"
-                  placeholder="DESCREVA OS OBJETIVOS DA MISSÃO..."
-                ></textarea>
-              </div>
-
-              {sent ? (
-                <div className="flex flex-col items-center justify-center p-6 bg-primary/10 border border-primary/30 rounded-lg text-primary animate-in fade-in zoom-in duration-500">
-                  <CheckCircle2 className="w-10 h-10 mb-4" />
-                  <p className="text-xs font-mono font-bold uppercase tracking-[0.2em]">Sincronização_Concluída</p>
-                  <p className="text-[10px] mt-2 opacity-70">Redirecionando para canal seguro...</p>
+              {/* Header do Terminal */}
+              <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-8 relative z-10">
+                <div className="flex gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
+                  <div className="w-3 h-3 rounded-full bg-primary/50" />
                 </div>
-              ) : (
-                <button 
-                  type="submit" 
-                  disabled={loading}
-                  className="btn-premium w-full flex items-center justify-center gap-3 text-xs font-mono font-bold uppercase tracking-[0.3em] py-5 cyber-border disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? (
-                    <>
-                      Processando_Dados...
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    </>
+                <div className="font-mono text-[9px] text-slate-500 uppercase tracking-widest flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                  TERMINAL_DE_ACESSO_V3.0
+                </div>
+              </div>
+              
+              <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="relative">
+                    <label className={`block text-[10px] font-mono uppercase tracking-widest mb-2 transition-colors ${focusedField === 'name' ? 'text-primary' : 'text-slate-500'}`}>
+                      {">"} Nome_Usuario {focusedField === 'name' && <span className="animate-pulse">_</span>}
+                    </label>
+                    <input 
+                      type="text" 
+                      name="name"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      onFocus={() => setFocusedField('name')}
+                      onBlur={() => setFocusedField(null)}
+                      className="w-full bg-black/20 border-b border-white/10 px-0 py-3 text-sm text-white focus:outline-none focus:border-primary transition-all font-mono placeholder:text-slate-700"
+                      placeholder="IDENTIFIQUE-SE"
+                    />
+                  </div>
+                  <div className="relative">
+                    <label className={`block text-[10px] font-mono uppercase tracking-widest mb-2 transition-colors ${focusedField === 'email' ? 'text-primary' : 'text-slate-500'}`}>
+                      {">"} Email_Usuario {focusedField === 'email' && <span className="animate-pulse">_</span>}
+                    </label>
+                    <input 
+                      type="email" 
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      onFocus={() => setFocusedField('email')}
+                      onBlur={() => setFocusedField(null)}
+                      className="w-full bg-black/20 border-b border-white/10 px-0 py-3 text-sm text-white focus:outline-none focus:border-primary transition-all font-mono placeholder:text-slate-700"
+                      placeholder="EMAIL@PROTOCOLO.IO"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="relative">
+                    <label className={`block text-[10px] font-mono uppercase tracking-widest mb-2 transition-colors ${focusedField === 'whatsapp' ? 'text-primary' : 'text-slate-500'}`}>
+                      {">"} WhatsApp_Link {focusedField === 'whatsapp' && <span className="animate-pulse">_</span>}
+                    </label>
+                    <input 
+                      type="text" 
+                      name="whatsapp"
+                      required
+                      value={formData.whatsapp}
+                      onChange={handleChange}
+                      onFocus={() => setFocusedField('whatsapp')}
+                      onBlur={() => setFocusedField(null)}
+                      className="w-full bg-black/20 border-b border-white/10 px-0 py-3 text-sm text-white focus:outline-none focus:border-primary transition-all font-mono placeholder:text-slate-700"
+                      placeholder="+55 (00) 00000-0000"
+                    />
+                  </div>
+
+                  <div className="relative">
+                    <label className={`block text-[10px] font-mono uppercase tracking-widest mb-2 transition-colors ${focusedField === 'projectType' ? 'text-primary' : 'text-slate-500'}`}>
+                      {">"} Tipo_Projeto {focusedField === 'projectType' && <span className="animate-pulse">_</span>}
+                    </label>
+                    <select 
+                      name="projectType"
+                      value={formData.projectType}
+                      onChange={handleChange}
+                      onFocus={() => setFocusedField('projectType')}
+                      onBlur={() => setFocusedField(null)}
+                      className="w-full bg-black/20 border-b border-white/10 px-0 py-3 text-sm text-white focus:outline-none focus:border-primary transition-all appearance-none cursor-pointer font-mono"
+                    >
+                      <option value="Site Institucional" className="bg-secondary">Site Institucional</option>
+                      <option value="Aplicativo Mobile" className="bg-secondary">Aplicativo Mobile</option>
+                      <option value="Sistemas de Gestão" className="bg-secondary">Sistemas de Gestão</option>
+                      <option value="Dashboard de Negócios" className="bg-secondary">Dashboard de Negócios</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <label className={`block text-[10px] font-mono uppercase tracking-widest mb-2 transition-colors ${focusedField === 'message' ? 'text-primary' : 'text-slate-500'}`}>
+                    {">"} Carga_Mensagem {focusedField === 'message' && <span className="animate-pulse">_</span>}
+                  </label>
+                  <textarea 
+                    name="message"
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    onFocus={() => setFocusedField('message')}
+                    onBlur={() => setFocusedField(null)}
+                    rows="3"
+                    className="w-full bg-black/20 border-b border-white/10 px-0 py-3 text-sm text-white focus:outline-none focus:border-primary transition-all resize-none font-mono placeholder:text-slate-700"
+                    placeholder="DESCREVA OS OBJETIVOS DA MISSÃO..."
+                  ></textarea>
+                </div>
+
+                {/* Submit Area */}
+                <div className="pt-4">
+                  {sent ? (
+                    <motion.div 
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="flex flex-col items-center justify-center p-8 bg-primary/10 border border-primary/30 rounded text-primary"
+                    >
+                      <CheckCircle2 className="w-12 h-12 mb-4" />
+                      <TypewriterText text="SINCRONIZAÇÃO CONCLUÍDA" />
+                      <p className="text-[10px] font-mono mt-2 opacity-70 animate-pulse">Estabelecendo canal seguro via WhatsApp...</p>
+                    </motion.div>
                   ) : (
-                    <>
-                      Transmitir_Dados
-                      <Send className="w-4 h-4" />
-                    </>
+                    <button 
+                      type="submit" 
+                      disabled={loading}
+                      className="w-full relative overflow-hidden group border border-white/10 bg-white/5 py-4 flex items-center justify-center gap-3 disabled:opacity-50 transition-all hover:border-primary/50"
+                    >
+                      {/* Hover Effect */}
+                      <div className="absolute inset-0 bg-primary/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                      
+                      <div className="relative z-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] font-bold text-white group-hover:text-primary transition-colors">
+                        {loading ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                            Processando_Dados...
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
+                            Transmitir_Pacote
+                          </>
+                        )}
+                      </div>
+                    </button>
                   )}
-                </button>
-              )}
-            </form>
+                </div>
+              </form>
+            </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Decorative Blur */}
-      <div className="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px] -z-10" />
     </section>
   );
 };

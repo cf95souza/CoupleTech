@@ -3,12 +3,13 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Code2, Rocket, Shield } from 'lucide-react';
 import Magnetic from './Magnetic';
 import RevealText from './RevealText';
+import GenerativeBackground from './GenerativeBackground';
 
 const Hero = () => {
   return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-secondary">
-      {/* Cyber Grid Background */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-40 pointer-events-none" />
+    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden min-h-screen flex flex-col justify-center bg-transparent">
+      {/* 3D Generative Background Layer */}
+      <GenerativeBackground />
       <div className="scanning-line" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">

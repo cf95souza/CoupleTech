@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, useSpring } from 'framer-motion';
 
 const CustomCursor = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  // const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
 
   const cursorX = useSpring(0, { damping: 20, stiffness: 100 });
@@ -12,7 +12,6 @@ const CustomCursor = () => {
     const moveCursor = (e) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
-      setMousePosition({ x: e.clientX, y: e.clientY });
     };
 
     const handleHover = (e) => {

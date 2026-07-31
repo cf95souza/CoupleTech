@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { Layout, Database, Smartphone, Globe, BarChart3, Cloud, ArrowRight } from 'lucide-react';
+import TiltCard from './TiltCard';
+import { usePerformance } from '../hooks/usePerformance';
+
+const MiniParticles = React.lazy(() => import('./MiniParticles'));
 
 const services = [
   {
@@ -42,6 +46,8 @@ const services = [
 ];
 
 const Services = () => {
+  const { isLowEnd } = usePerformance();
+
   return (
     <section id="servicos" className="py-24 relative overflow-hidden bg-secondary">
       {/* Background elements */}
@@ -86,33 +92,48 @@ const Services = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="glass-card p-10 group relative border border-white/5 hover:border-primary/20"
             >
-              <div className="absolute top-4 right-4 font-mono text-[8px] text-slate-700 tracking-tighter">
-                ID: 00{i + 1} // SIS_SERVICO
-              </div>
-              
-              <div className={`w-14 h-14 rounded flex items-center justify-center mb-10 relative group-hover:scale-110 transition-transform duration-500 neon-box ${service.color.replace('500', 'primary').replace('400', 'white')}`}>
-                <div className="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                <service.icon className="w-8 h-8 text-primary group-hover:text-white transition-colors relative z-10" />
-              </div>
-              
-              <h3 
-                className="text-lg font-display font-bold text-white mb-4 tracking-tight group-hover:text-primary transition-colors glitch-text relative"
-                data-text={service.title.toUpperCase()}
-              >
-                {service.title.toUpperCase()}
-              </h3>
-              
-              <p className="text-slate-500 text-xs leading-relaxed mb-10 font-sans group-hover:text-slate-400 transition-colors">
-                {service.desc}
-              </p>
-              
-              <div className="flex items-center gap-3 text-[10px] font-mono font-bold text-primary uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-all">
-                <span className="w-4 h-[1px] bg-primary"></span>
-                EXECUTAR_ACAO
-                <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <TiltCard className="h-full" intensity={12}>
+                <div className="glass-card p-10 h-full group relative border border-white/5 hover:border-primary/20 overflow-hidden">
+                  {/* Mini Particles Background */}
+                  {!isLowEnd && (
+                    <Suspense fallback={null}>
+                      <MiniParticles color={i % 2 === 0 ? '#00D9FF' : '#8B5CF6'} count={25} />
+                    </Suspense>
+                  )}
+                  
+                  {/* ID Tag */}
+                  <div className="absolute top-4 right-4 font-mono text-[8px] text-slate-700 tracking-tighter z-10">
+                    ID: 00{i + 1} // SIS_SERVICO
+                  </div>
+                  
+                  {/* Icon with hologram flicker */}
+                  <div className={`w-14 h-14 rounded flex items-center justify-center mb-10 relative group-hover:scale-110 transition-transform duration-500 neon-box hologram ${service.color.replace('500', 'primary').replace('400', 'white')}`}>
+                    <div className="absolute inset-0 bg-primary/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <service.icon className="w-8 h-8 text-primary group-hover:text-white transition-colors relative z-10" />
+                  </div>
+                  
+                  {/* Title with glitch */}
+                  <h3 
+                    className="text-lg font-display font-bold text-white mb-4 tracking-tight group-hover:text-primary transition-colors glitch-text relative"
+                    data-text={service.title.toUpperCase()}
+                  >
+                    {service.title.toUpperCase()}
+                  </h3>
+                  
+                  {/* Description */}
+                  <p className="text-slate-500 text-xs leading-relaxed mb-10 font-sans group-hover:text-slate-400 transition-colors">
+                    {service.desc}
+                  </p>
+                  
+                  {/* CTA */}
+                  <div className="flex items-center gap-3 text-[10px] font-mono font-bold text-primary uppercase tracking-widest opacity-40 group-hover:opacity-100 transition-all">
+                    <span className="w-4 h-[1px] bg-primary"></span>
+                    EXECUTAR_ACAO
+                    <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
