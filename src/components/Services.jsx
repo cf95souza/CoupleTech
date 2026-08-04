@@ -1,8 +1,12 @@
-import React, { Suspense } from 'react';
-import { motion } from 'framer-motion';
+import React, { Suspense, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { Layout, Database, Smartphone, Globe, BarChart3, Cloud, ArrowRight } from 'lucide-react';
 import TiltCard from './TiltCard';
 import { usePerformance } from '../hooks/usePerformance';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const MiniParticles = React.lazy(() => import('./MiniParticles'));
 
@@ -47,52 +51,62 @@ const services = [
 
 const Services = () => {
   const { isLowEnd } = usePerformance();
+  const sectionRef = useRef(null);
+
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".services-header",
+        start: "top 80%",
+        once: true
+      }
+    });
+
+    tl.fromTo(".services-tag", { opacity: 0 }, { opacity: 1, duration: 0.8 });
+    tl.fromTo(".services-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, "-=0.6");
+    tl.fromTo(".services-desc", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, "-=0.6");
+
+    gsap.fromTo(".service-card", 
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: ".services-grid",
+          start: "top 80%",
+          once: true
+        }
+      }
+    );
+  }, { scope: sectionRef });
 
   return (
-    <section id="servicos" className="py-24 relative overflow-hidden bg-secondary">
+    <section id="servicos" ref={sectionRef} className="py-24 relative overflow-hidden bg-secondary">
       {/* Background elements */}
       <div className="absolute top-0 left-0 w-full h-full bg-cyber-grid opacity-20 pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-20">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="flex items-center justify-center gap-2 mb-4"
-          >
+        <div className="services-header text-center mb-20">
+          <div className="services-tag flex items-center justify-center gap-2 mb-4">
             <span className="h-[1px] w-8 bg-primary/40"></span>
             <span className="text-primary font-mono text-[10px] uppercase tracking-[0.3em]">Especialidades_Base</span>
             <span className="h-[1px] w-8 bg-primary/40"></span>
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-display font-bold text-white mb-6 tracking-tighter"
-          >
+          </div>
+          <h2 className="services-title text-4xl md:text-5xl font-display font-bold text-white mb-6 tracking-tighter">
             Soluções Tecnológicas <br />
             <span className="text-gradient">Engineered by 307tech.</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-slate-500 max-w-2xl mx-auto font-sans text-sm"
-          >
+          </h2>
+          <p className="services-desc text-slate-500 max-w-2xl mx-auto font-sans text-sm">
             Desenvolvemos infraestruturas digitais robustas com foco em escalabilidade e design centrado na experiência tecnológica.
-          </motion.p>
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-            >
+            <div key={i} className="service-card">
               <TiltCard className="h-full" intensity={12}>
                 <div className="glass-card p-10 h-full group relative border border-white/5 hover:border-primary/20 overflow-hidden">
                   {/* Mini Particles Background */}
@@ -134,7 +148,7 @@ const Services = () => {
                   </div>
                 </div>
               </TiltCard>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

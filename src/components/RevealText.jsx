@@ -1,39 +1,44 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const RevealText = ({ text, className, delay = 0, ...props }) => {
   const words = text.split(" ");
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    gsap.from(".reveal-word", {
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top bottom-=100px",
+        once: true
+      },
+      y: "100%",
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      stagger: 0.1,
+      delay: delay
+    });
+  }, { scope: containerRef });
 
   return (
-    <motion.h1
+    <h1
+      ref={containerRef}
       className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-100px" }}
       {...props}
     >
       {words.map((word, index) => (
         <span key={index} className="inline-block overflow-hidden mr-[0.25em] py-1">
-          <motion.span
-            className="inline-block"
-            variants={{
-              hidden: { y: "100%", opacity: 0 },
-              visible: { 
-                y: 0, 
-                opacity: 1,
-                transition: {
-                  duration: 0.8,
-                  ease: [0.33, 1, 0.68, 1],
-                  delay: delay + (index * 0.1)
-                }
-              }
-            }}
-          >
+          <span className="inline-block reveal-word">
             {word}
-          </motion.span>
+          </span>
         </span>
       ))}
-    </motion.h1>
+    </h1>
   );
 };
 

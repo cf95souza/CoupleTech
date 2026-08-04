@@ -1,14 +1,15 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const Parallax = ({ children, speed = 1, className = "" }) => {
   const trigger = useRef();
   const target = useRef();
 
-  useEffect(() => {
+  useGSAP(() => {
     const y = window.innerHeight * speed * 0.1;
 
     const timeline = gsap.timeline({
@@ -24,11 +25,7 @@ const Parallax = ({ children, speed = 1, className = "" }) => {
       { y: -y }, 
       { y: y, ease: "none" }
     );
-
-    return () => {
-      timeline.kill();
-    };
-  }, [speed]);
+  }, { dependencies: [speed], scope: trigger });
 
   return (
     <div ref={trigger} className={`overflow-hidden ${className}`}>

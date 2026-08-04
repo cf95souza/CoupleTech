@@ -1,14 +1,47 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { Code, Globe, Send, ArrowUp, Zap } from 'lucide-react';
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const Footer = () => {
+  const footerRef = useRef(null);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  useGSAP(() => {
+    gsap.from(".footer-brand", {
+      scrollTrigger: { trigger: ".footer-content", start: "top 90%", once: true },
+      opacity: 0, y: 20, duration: 0.8
+    });
+    
+    gsap.from(".footer-desc", {
+      scrollTrigger: { trigger: ".footer-content", start: "top 90%", once: true },
+      opacity: 0, duration: 0.8, delay: 0.1
+    });
+
+    gsap.from(".footer-social", {
+      scrollTrigger: { trigger: ".footer-content", start: "top 90%", once: true },
+      opacity: 0, scale: 0.8, duration: 0.6, stagger: 0.1, delay: 0.2
+    });
+
+    gsap.from(".footer-nav", {
+      scrollTrigger: { trigger: ".footer-content", start: "top 90%", once: true },
+      opacity: 0, y: 20, duration: 0.8, delay: 0.3
+    });
+
+    gsap.from(".footer-docs", {
+      scrollTrigger: { trigger: ".footer-content", start: "top 90%", once: true },
+      opacity: 0, y: 20, duration: 0.8, delay: 0.4
+    });
+  }, { scope: footerRef });
+
   return (
-    <footer className="bg-secondary pt-32 pb-12 relative overflow-hidden">
+    <footer ref={footerRef} className="bg-secondary pt-32 pb-12 relative overflow-hidden">
       {/* Background Generativo Simplificado (Wave/Glows) */}
       <div className="absolute inset-0 bg-cyber-grid opacity-10 pointer-events-none" />
       
@@ -17,15 +50,10 @@ const Footer = () => {
       <div className="absolute top-0 left-1/4 right-1/4 h-[500px] bg-primary/20 blur-[120px] rounded-full pointer-events-none -translate-y-1/2 opacity-30" />
       <div className="absolute top-0 left-1/2 right-1/4 h-[300px] bg-violet/20 blur-[100px] rounded-full pointer-events-none -translate-y-1/2 opacity-20" />
       
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="footer-content max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
           <div className="md:col-span-2">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-3 mb-8 group cursor-default"
-            >
+            <div className="footer-brand flex items-center gap-3 mb-8 group cursor-default">
               <div className="w-10 h-10 bg-primary/10 border border-primary/40 rounded flex items-center justify-center font-mono font-bold text-primary shadow-[0_0_15px_rgba(0,217,255,0.2)] relative overflow-hidden">
                 <div className="absolute inset-0 bg-primary/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
                 <span className="relative z-10">3</span>
@@ -33,42 +61,27 @@ const Footer = () => {
               <span className="text-2xl font-display font-bold tracking-tighter text-white group-hover:text-primary transition-colors duration-300">
                 307<span className="text-primary hover-glitch inline-block">tech</span>
               </span>
-            </motion.div>
+            </div>
             
-            <motion.p 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-slate-400 max-w-sm mb-10 leading-relaxed text-sm font-sans"
-            >
+            <p className="footer-desc text-slate-400 max-w-sm mb-10 leading-relaxed text-sm font-sans">
               Projetando o futuro da web através de arquiteturas digitais avançadas, experiências 3D e engenharia de precisão.
-            </motion.p>
+            </p>
             
             <div className="flex gap-4">
               {[Code, Globe, Send].map((Icon, i) => (
-                <motion.button 
+                <button 
                   key={i}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + i * 0.1 }}
-                  className="relative w-12 h-12 rounded bg-white/5 border border-white/10 flex items-center justify-center text-slate-500 hover:text-primary overflow-hidden group"
+                  className="footer-social relative w-12 h-12 rounded bg-white/5 border border-white/10 flex items-center justify-center text-slate-500 hover:text-primary overflow-hidden group"
                 >
                   {/* Hover Ripple */}
                   <span className="absolute inset-0 bg-primary/20 rounded scale-0 group-hover:scale-100 transition-transform duration-300 ease-out origin-center rounded-full" />
                   <Icon className="w-5 h-5 relative z-10 group-hover:scale-110 transition-transform duration-300" />
-                </motion.button>
+                </button>
               ))}
             </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-          >
+          <div className="footer-nav">
             <h4 className="text-[10px] font-mono font-bold text-white uppercase tracking-[0.3em] mb-8 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-primary/50" />
               Indice_Navegacao
@@ -83,14 +96,9 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-          >
+          <div className="footer-docs">
             <h4 className="text-[10px] font-mono font-bold text-white uppercase tracking-[0.3em] mb-8 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-violet/50" />
               Documentos_Sistema
@@ -105,7 +113,7 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         </div>
 
         {/* Footer Base */}

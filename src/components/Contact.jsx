@@ -1,27 +1,39 @@
-import React, { useState, Suspense } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, Suspense, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2, Terminal } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { usePerformance } from '../hooks/usePerformance';
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const MiniParticles = React.lazy(() => import('./MiniParticles'));
 
 const TypewriterText = ({ text, delay = 0 }) => {
+  const ref = useRef();
+  
+  useGSAP(() => {
+    gsap.from(".typewriter-char", {
+      opacity: 0,
+      duration: 0.1,
+      stagger: 0.03,
+      ease: "linear",
+      delay: delay,
+      scrollTrigger: {
+        trigger: ref.current,
+        start: "top 80%",
+        once: true
+      }
+    });
+  }, { scope: ref });
+
   return (
-    <span className="inline-block">
+    <span ref={ref} className="inline-block">
       {text.split('').map((char, index) => (
-        <motion.span
-          key={index}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{
-            duration: 0.1,
-            delay: delay + index * 0.03,
-            ease: "linear"
-          }}
-        >
-          {char}
-        </motion.span>
+        <span key={index} className="typewriter-char inline-block">
+          {char === ' ' ? '\u00A0' : char}
+        </span>
       ))}
     </span>
   );
@@ -39,6 +51,39 @@ const Contact = () => {
   const [sent, setSent] = useState(false);
   const [focusedField, setFocusedField] = useState(null);
   const { isLowEnd } = usePerformance();
+  const sectionRef = useRef(null);
+  const successRef = useRef(null);
+
+  useGSAP(() => {
+    gsap.from(".contact-tag", {
+      scrollTrigger: { trigger: ".contact-header", start: "top 80%", once: true },
+      opacity: 0, duration: 0.8
+    });
+    
+    gsap.from(".contact-title", {
+      scrollTrigger: { trigger: ".contact-header", start: "top 80%", once: true },
+      opacity: 0, y: 20, duration: 0.8
+    });
+    
+    gsap.from(".contact-info-item", {
+      scrollTrigger: { trigger: ".contact-info-list", start: "top 80%", once: true },
+      opacity: 0, x: -20, duration: 0.6, stagger: 0.1, delay: 0.2
+    });
+    
+    gsap.from(".contact-form-container", {
+      scrollTrigger: { trigger: ".contact-form-container", start: "top 80%", once: true },
+      opacity: 0, scale: 0.95, duration: 0.8, ease: "power3.out"
+    });
+  }, { scope: sectionRef });
+
+  useGSAP(() => {
+    if (sent && successRef.current) {
+      gsap.fromTo(successRef.current, 
+        { opacity: 0, scale: 0.9 }, 
+        { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }
+      );
+    }
+  }, [sent]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -95,7 +140,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contato" className="py-32 relative overflow-hidden bg-secondary border-t border-white/5">
+    <section id="contato" ref={sectionRef} className="py-32 relative overflow-hidden bg-secondary border-t border-white/5">
       <div className="absolute inset-0 bg-cyber-grid opacity-20 pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-secondary pointer-events-none" />
       
@@ -103,45 +148,28 @@ const Contact = () => {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-20 items-center">
           
           {/* Lado da Informação */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-3 mb-6"
-            >
+          <div className="contact-header">
+            <div className="contact-tag flex items-center gap-3 mb-6">
               <Terminal className="w-5 h-5 text-primary" />
               <span className="text-primary font-mono text-xs uppercase tracking-[0.3em]">Link_Comunicacao</span>
-            </motion.div>
+            </div>
             
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-5xl md:text-6xl font-display font-bold text-white mb-6 tracking-tighter"
-            >
+            <h2 className="contact-title text-5xl md:text-6xl font-display font-bold text-white mb-6 tracking-tighter">
               Inicie a sua <br />
               <span className="text-gradient">transmissão.</span>
-            </motion.h2>
+            </h2>
             
             <p className="text-slate-400 text-sm mb-12 font-sans leading-relaxed max-w-md border-l-2 border-primary/30 pl-4 py-1">
               <TypewriterText text="Pronto para elevar o seu ecossistema digital? Nossa equipe está em standby para processar o seu próximo projeto." delay={0.5} />
             </p>
 
-            <div className="space-y-4">
+            <div className="contact-info-list space-y-4">
               {[
                 { icon: Mail, label: 'FLUXO_DADOS', value: 'contato@307tech.com' },
                 { icon: Phone, label: 'LINK_VOZ', value: '+55 (11) 92292-8343' },
                 { icon: MapPin, label: 'GEO_LOCALIZACAO', value: 'São Paulo, Brasil' },
               ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + i * 0.1 }}
-                  className="flex items-center gap-5 p-5 rounded bg-white/[0.01] border border-white/5 hover:bg-primary/[0.05] hover:border-primary/30 transition-all group"
-                >
+                <div key={i} className="contact-info-item flex items-center gap-5 p-5 rounded bg-white/[0.01] border border-white/5 hover:bg-primary/[0.05] hover:border-primary/30 transition-all group">
                   <div className="w-12 h-12 rounded border border-white/10 flex items-center justify-center text-slate-500 group-hover:text-primary group-hover:border-primary/50 group-hover:shadow-[0_0_15px_rgba(0,217,255,0.2)] transition-all bg-secondary">
                     <item.icon className="w-5 h-5" />
                   </div>
@@ -149,18 +177,13 @@ const Contact = () => {
                     <p className="text-[10px] font-mono text-primary/60 uppercase tracking-widest mb-1">{item.label}</p>
                     <p className="text-white font-mono text-sm tracking-wide group-hover:text-primary-light transition-colors">{item.value}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
 
           {/* Lado do Formulário - Terminal Futurista */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative bg-secondary/80 backdrop-blur-2xl border border-white/10 p-1 rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.5)] group"
-          >
+          <div className="contact-form-container relative bg-secondary/80 backdrop-blur-2xl border border-white/10 p-1 rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.5)] group">
             {/* Edge Glow */}
             <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-violet/20 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 rounded-xl" />
             
@@ -281,15 +304,14 @@ const Contact = () => {
                 {/* Submit Area */}
                 <div className="pt-4">
                   {sent ? (
-                    <motion.div 
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="flex flex-col items-center justify-center p-8 bg-primary/10 border border-primary/30 rounded text-primary"
+                    <div 
+                      ref={successRef}
+                      className="flex flex-col items-center justify-center p-8 bg-primary/10 border border-primary/30 rounded text-primary opacity-0"
                     >
                       <CheckCircle2 className="w-12 h-12 mb-4" />
                       <TypewriterText text="SINCRONIZAÇÃO CONCLUÍDA" />
                       <p className="text-[10px] font-mono mt-2 opacity-70 animate-pulse">Estabelecendo canal seguro via WhatsApp...</p>
-                    </motion.div>
+                    </div>
                   ) : (
                     <button 
                       type="submit" 
@@ -317,7 +339,7 @@ const Contact = () => {
                 </div>
               </form>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
