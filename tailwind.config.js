@@ -10,28 +10,43 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#00D9FF', // Electric Cyan
-          dark: '#00B8D9',
-          light: '#33E1FF',
+          DEFAULT: '#7B2CBF', // Primary (Violet)
+          dark: '#680eac', 
+          light: '#deb7ff', 
         },
         secondary: {
-          DEFAULT: '#020408', // Deep Cyber Black
-          light: '#05070A',
+          DEFAULT: '#00F5FF', // Secondary (Cyan)
+          dark: '#006c71', 
+          light: '#e6feff', 
         },
         accent: {
-          DEFAULT: '#8B5CF6', // Neon Violet
-          dark: '#7C3AED',
+          DEFAULT: '#e0b6ff', // Tertiary
+          dark: '#7d2bbd', 
         },
         surface: {
-          DEFAULT: '#05070A',
-          lighter: '#0A0C10',
-          card: '#0D0F14',
+          DEFAULT: '#131314', // Cyber Black
+          lighter: '#1c1b1c', 
+          card: '#201f20', 
+          bright: '#3a393a',
+        },
+        on: {
+          surface: '#e5e2e3',
+          surfaceVariant: '#cfc2d5',
         }
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
-        display: ['Space Grotesk', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        display: ['Montserrat', 'sans-serif'],
+        mono: ['Geist', 'monospace'],
+        label: ['Geist', 'sans-serif'],
+      },
+      borderRadius: {
+        sm: '0.125rem',
+        DEFAULT: '0.25rem',
+        md: '0.375rem',
+        lg: '0.5rem',
+        xl: '0.75rem',
+        full: '9999px'
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

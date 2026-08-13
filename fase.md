@@ -197,5 +197,17 @@ Validação completa, testes finais e publicação em produção.
 
 ---
 
-*Atualizado em: 31/07/2026*
-*Ciclo atual: Evolução 3D Interativa*
+### Fase 13: Auditoria de Segurança & Painel Admin [x]
+> **Referência conceitual:** RLS Auth + Authenticated Admin Panel
+
+Implementação rigorosa de segurança em áreas administrativas e upload de imagens.
+
+- [x] Proteção da rota `/admin/portfolio` com componente `ProtectedRoute`
+- [x] Refatoração do `Login.jsx` implementando autenticação real (Supabase Auth)
+- [x] Refatoração do banco de dados (Policies): Bloqueio de inserção e upload para usuários anônimos (RLS e Bucket limitados a `authenticated`)
+- [x] Atualização de `setup_portfolio.sql` com comandos seguros `DROP POLICY IF EXISTS`
+
+---
+
+*Atualizado em: 12/08/2026*
+*Ciclo atual: Evolução 3D Interativa + Security Lock*

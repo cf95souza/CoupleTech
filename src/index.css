@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,146 +6,29 @@
 
 @layer base {
   body {
-    @apply bg-secondary text-slate-300 font-sans antialiased selection:bg-primary/30 selection:text-white;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display text-white;
+    @apply bg-surface text-on-surface font-sans antialiased selection:bg-primary/30 selection:text-white overflow-x-hidden;
   }
 }
 
 @layer components {
-  .btn-premium {
-    @apply relative overflow-hidden px-6 py-3 rounded-lg font-medium transition-all duration-300
-           bg-primary hover:bg-primary-dark text-white shadow-lg shadow-primary/20
-           hover:shadow-primary/40 active:scale-95;
+  .grid-bg {
+    background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 
-  .btn-outline {
-    @apply px-6 py-3 rounded-lg font-medium border border-slate-700 hover:border-primary/50
-           hover:bg-primary/5 text-slate-300 hover:text-white transition-all duration-300;
+  .glow-border {
+    box-shadow: 0 0 15px -3px rgba(123, 44, 191, 0.4);
+    border: 1px solid rgba(123, 44, 191, 0.5);
   }
 
-  .glass-card {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-xl
-           hover:bg-white/[0.07] hover:border-primary/30 transition-all duration-500
-           hover:shadow-[0_0_30px_rgba(0,217,255,0.1)];
+  .glass-panel {
+    background: rgba(18, 18, 20, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
-
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-light to-accent;
-  }
-
-  .cyber-border {
-    @apply border-primary/50 relative overflow-hidden;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
-  }
-
-  .neon-text {
-    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5), 0 0 20px rgba(0, 217, 255, 0.2);
-  }
-
-  .neon-box {
-    box-shadow: 0 0 15px rgba(0, 217, 255, 0.1), inset 0 0 10px rgba(0, 217, 255, 0.05);
-  }
-
-  .tilt-card {
-    @apply relative transform-style-3d transition-transform duration-200 ease-out;
-  }
-
-  .hologram {
-    @apply relative overflow-hidden;
-  }
-  
-  .hologram::after {
-    content: '';
-    @apply absolute inset-0 bg-gradient-to-tr from-transparent via-primary/20 to-transparent opacity-0 transition-opacity duration-300 pointer-events-none;
-  }
-  
-  .hologram:hover::after {
-    @apply opacity-100;
-  }
-
-  .data-flow {
-    background: linear-gradient(90deg, transparent, rgba(0,217,255,0.4), transparent);
-    background-size: 200% 100%;
-    animation: flow 2s linear infinite;
-  }
-}
-
-@keyframes flow {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
-}
-
-.bg-cyber-grid {
-  background-size: 60px 60px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 217, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
-  mask-image: radial-gradient(circle at center, black, transparent 90%);
-}
-
-.data-stream {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(0deg, transparent 50%, rgba(0, 217, 255, 0.05) 50%);
-  background-size: 100% 4px;
-  pointer-events: none;
-}
-
-.scanning-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.8), transparent);
-  box-shadow: 0 0 10px rgba(0, 217, 255, 1);
-  animation: scanning 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  pointer-events: none;
-  z-index: 50;
-}
-
-@keyframes scanning {
-  0% { top: 0; opacity: 0; }
-  5% { opacity: 1; }
-  95% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
-@keyframes glitch-anim {
-  0% { clip: rect(44px, 450px, 56px, 0); }
-  20% { clip: rect(12px, 450px, 34px, 0); }
-  40% { clip: rect(67px, 450px, 89px, 0); }
-  60% { clip: rect(23px, 450px, 45px, 0); }
-  80% { clip: rect(88px, 450px, 12px, 0); }
-  100% { clip: rect(5px, 450px, 78px, 0); }
-}
-
-.glitch-text:hover::after {
-  content: attr(data-text);
-  position: absolute;
-  left: 2px;
-  text-shadow: -1px 0 #8B5CF6;
-  background: #020408;
-  overflow: hidden;
-  clip: rect(0, 900px, 0, 0);
-  animation: glitch-anim 2s infinite linear alternate-reverse;
-}
-
-.glitch-text:hover::before {
-  content: attr(data-text);
-  position: absolute;
-  left: -2px;
-  text-shadow: 1px 0 #00D9FF;
-  background: #020408;
-  overflow: hidden;
-  clip: rect(0, 900px, 0, 0);
-  animation: glitch-anim 3s infinite linear alternate-reverse;
 }
 
 /* Custom Scrollbar */
@@ -153,29 +36,36 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #020408;
+  background: #131314;
 }
 ::-webkit-scrollbar-thumb {
-  background: #00D9FF33;
+  background: #7B2CBF33;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00D9FF66;
+  background: #7B2CBF66;
 }
 
-/* Shimmer Loading Skeleton */
-.shimmer-loading {
-  background: linear-gradient(
-    90deg,
-    rgba(255,255,255,0) 0%,
-    rgba(0,217,255,0.06) 50%,
-    rgba(255,255,255,0) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+@layer utilities {
+  .text-headline-xl {
+    @apply font-display font-extrabold text-[64px] leading-[1.1] tracking-[-0.02em];
+  }
+  .text-headline-lg {
+    @apply font-display font-bold text-[32px] md:text-[40px] leading-[1.2] tracking-[-0.01em];
+  }
+  .text-headline-md {
+    @apply font-display font-semibold text-[24px] leading-[1.4];
+  }
+  .text-body-lg {
+    @apply font-sans font-normal text-[18px] leading-[1.6];
+  }
+  .text-body-md {
+    @apply font-sans font-normal text-[16px] leading-[1.6];
+  }
+  .text-label-sm {
+    @apply font-label font-medium text-[12px] leading-none tracking-[0.05em];
+  }
+  .text-mono-code {
+    @apply font-mono font-normal text-[14px] leading-[1.5];
+  }
 }

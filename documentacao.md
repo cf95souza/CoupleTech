@@ -23,3 +23,4 @@ O projeto 307tech é uma aplicação web imersiva 3D, evoluindo de uma landing p
 
 ## Histórico de Alterações
 - *01/08/2026:* Documentação inicial criada durante o Boot para a Fase 10 (Evolução 3D - Contact Futurista & Navbar/Footer Upgrade).
+- *12/08/2026:* Implementação de Painel Admin (`/admin/portfolio`) seguro com `ProtectedRoute`, Supabase Auth (`Login.jsx`) e fortificação rigorosa de banco/storage (RLS configurado para `authenticated` only).
