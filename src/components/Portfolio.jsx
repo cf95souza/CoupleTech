@@ -15,7 +15,8 @@ const Portfolio = () => {
     metric1_label: 'Redução de Latência',
     metric2_value: '300%',
     metric2_label: 'Aumento de Capacidade',
-    image_url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop'
+    image_url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop',
+    live_url: '#'
   };
 
   useEffect(() => {
@@ -77,10 +78,21 @@ const Portfolio = () => {
                     <div className="text-label-sm font-label text-on-surfaceVariant uppercase">{project.metric2_label}</div>
                   </div>
                 </div>
-                <button className="flex items-center gap-2 text-secondary hover:text-secondary-light transition-colors text-label-sm font-label uppercase tracking-widest group">
-                  <span>Ver Estudo de Caso</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                {project.live_url && project.live_url !== '#' ? (
+                  <a 
+                    href={project.live_url} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-secondary hover:text-secondary-light transition-colors text-label-sm font-label uppercase tracking-widest group"
+                  >
+                    <span>Visitar Projeto</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                ) : (
+                  <button className="flex items-center gap-2 text-secondary hover:text-secondary-light transition-colors text-label-sm font-label uppercase tracking-widest group opacity-50 cursor-not-allowed">
+                    <span>Projeto Interno</span>
+                  </button>
+                )}
               </div>
               
               <div className={`order-1 ${isImageRight ? 'lg:order-2' : 'lg:order-1'} rounded-xl overflow-hidden border border-white/10 relative group h-[400px] md:h-[500px]`}>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#131314] dark:bg-[#0e0e0f] border-t border-white/5 w-full px-4 md:px-16 py-12">
+    <footer className="relative z-10 bg-[#131314] dark:bg-[#0e0e0f] border-t border-white/5 w-full px-4 md:px-16 py-12">
       <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-start gap-6">
         <div className="mb-8 md:mb-0">
           <span className="text-headline-md font-display font-black text-on-surface uppercase tracking-tighter">COUPLE TECH</span>
@@ -22,9 +22,9 @@ const Footer = () => {
           <div>
             <h5 className="text-label-sm font-label text-on-surface font-bold uppercase tracking-widest mb-4">Conectar</h5>
             <ul className="space-y-2">
-              <li><Link className="text-label-sm font-label text-on-surfaceVariant hover:text-primary transition-colors" to="/login">Login no Console</Link></li>
               <li><Link className="text-label-sm font-label text-on-surfaceVariant hover:text-primary transition-colors" to="/status">Status do Sistema</Link></li>
               <li><a className="text-label-sm font-label text-on-surfaceVariant hover:text-primary transition-colors" href="/#contact">Iniciar Contato</a></li>
+              <li><Link to="/login" className="text-[10px] font-label text-on-surfaceVariant/10 hover:text-primary transition-colors uppercase tracking-widest mt-4 inline-block">Área Restrita</Link></li>
             </ul>
           </div>
         </div>

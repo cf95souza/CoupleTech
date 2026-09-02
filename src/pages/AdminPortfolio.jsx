@@ -11,7 +11,8 @@ const AdminPortfolio = () => {
     metric1_value: '',
     metric1_label: '',
     metric2_value: '',
-    metric2_label: ''
+    metric2_label: '',
+    live_url: ''
   });
   
   const [file, setFile] = useState(null);
@@ -75,6 +76,7 @@ const AdminPortfolio = () => {
             metric1_label: formData.metric1_label,
             metric2_value: formData.metric2_value,
             metric2_label: formData.metric2_label,
+            live_url: formData.live_url,
             image_url: publicUrl
           }
         ]);
@@ -89,7 +91,8 @@ const AdminPortfolio = () => {
         metric1_value: '',
         metric1_label: '',
         metric2_value: '',
-        metric2_label: ''
+        metric2_label: '',
+        live_url: ''
       });
       setFile(null);
       
@@ -139,6 +142,17 @@ const AdminPortfolio = () => {
               className="w-full bg-[#050505] border border-white/10 focus:border-primary focus:ring-0 text-on-surface px-4 py-3 rounded-sm outline-none" 
               placeholder="Ex: Projeto Vanguard" 
               required
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-label-sm font-label uppercase tracking-widest" htmlFor="live_url">Link do Projeto (URL)</label>
+            <input 
+              id="live_url"
+              value={formData.live_url}
+              onChange={handleChange}
+              className="w-full bg-[#050505] border border-white/10 focus:border-primary focus:ring-0 text-on-surface px-4 py-3 rounded-sm outline-none" 
+              placeholder="Ex: https://meu-projeto.com" 
             />
           </div>
 
